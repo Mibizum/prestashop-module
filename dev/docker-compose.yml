@@ -3,7 +3,7 @@
 # Brings up a throwaway PrestaShop + MariaDB and mounts this module live, so code
 # edits are reflected immediately. PrestaShop auto installs on first boot.
 #
-#   cd packages/adapter-prestashop/dev
+#   cd dev
 #   docker compose up -d
 #   # Storefront:   http://localhost:8089
 #   # Back office:  http://localhost:8089/admin-dev   (admin@example.com / admin1234)

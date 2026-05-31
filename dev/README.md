@@ -9,7 +9,7 @@ A dedicated, throwaway stack: PrestaShop + MariaDB, with this module mounted and
 PrestaShop auto installed.
 
 ```bash
-cd packages/adapter-prestashop/dev
+cd dev
 docker compose up -d
 docker compose logs -f prestashop      # watch the auto install (first boot takes a few minutes)
 ```

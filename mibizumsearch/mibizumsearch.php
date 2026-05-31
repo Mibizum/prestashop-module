@@ -24,8 +24,7 @@
  * Current state: configuration and gating. The module stores its settings and
  * renders the back office configuration form, but registers no hooks yet, so it
  * still changes no storefront behavior. Indexing, the search override, the
- * widget, badges and the wizard are added in later phases (see
- * docs/sessions/prestashop-port-plan.md).
+ * widget, badges and the wizard are added in later phases.
  *
  * @author    Mibizum
  * @copyright 2026 Mibizum
