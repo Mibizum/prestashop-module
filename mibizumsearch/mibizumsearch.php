@@ -45,6 +45,7 @@ require_once __DIR__ . '/classes/MibizumBadgeReindex.php';
 require_once __DIR__ . '/classes/MibizumNatureBadge.php';
 require_once __DIR__ . '/classes/MibizumAttributeBadge.php';
 require_once __DIR__ . '/classes/MibizumSystemBadge.php';
+require_once __DIR__ . '/classes/MibizumLegacySearch.php';
 
 use Mibizum\PrestaShop\Config\Settings;
 use Mibizum\PrestaShop\Install\Schema;
@@ -62,7 +63,7 @@ class Mibizumsearch extends Module
     {
         $this->name = 'mibizumsearch';
         $this->tab = 'search_filter';
-        $this->version = '0.1.0';
+        $this->version = '1.0.1';
         $this->author = 'Mibizum';
         $this->need_instance = 0;
         $this->bootstrap = true;
@@ -108,6 +109,26 @@ class Mibizumsearch extends Module
         $this->getSettings()->installDefaults();
         $this->installTabs();
         return true;
+    }
+
+    /**
+     * Install the class overrides.
+     *
+     * The legacy Search override is only meaningful on PrestaShop 1.6, which has
+     * no product search provider. On 1.7 and 8.x the registered
+     * productSearchProvider hook serves search instead, and the core Search::find
+     * signature differs, so the override is skipped there to avoid shadowing it.
+     * The override itself is also inert unless the connection is enabled with a
+     * search key, so search keeps falling back to native PrestaShop search.
+     *
+     * @return bool
+     */
+    public function installOverrides()
+    {
+        if (version_compare(_PS_VERSION_, '1.7.0.0', '>=')) {
+            return true;
+        }
+        return parent::installOverrides();
     }
 
     /**
