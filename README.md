@@ -37,22 +37,6 @@ Addons and a `.zip`.
   own translated context.
 - **First run setup wizard.** Guided connect, index and widget steps.
 
-## Screenshots
-
-| Module configuration | Setup wizard |
-|---|---|
-| [![Configuration](assets/screenshots/en/module-config.png)](assets/screenshots/en/module-config.png) | [![Wizard](assets/screenshots/en/wizard.png)](assets/screenshots/en/wizard.png) |
-
-| System badges | Badge look editor |
-|---|---|
-| [![System badges](assets/screenshots/en/badges-system.png)](assets/screenshots/en/badges-system.png) | [![Badge editor](assets/screenshots/en/badges-system-edit.png)](assets/screenshots/en/badges-system-edit.png) |
-
-Storefront search served by the engine, with the native theme tiles:
-
-[![Storefront search](assets/screenshots/en/storefront-search.png)](assets/screenshots/en/storefront-search.png)
-
-More in the [wiki](https://github.com/Mibizum/prestashop-module/wiki).
-
 ## Two API keys
 
 | Key | Scope | Where it lives |
@@ -86,7 +70,7 @@ keys are present.
 
 ## Documentation
 
-Full guides live at
+Full guides, with screenshots, live at
 [docs.mibizum.io/prestashop](https://docs.mibizum.io/prestashop) and in the
 project [wiki](https://github.com/Mibizum/prestashop-module/wiki).
 
