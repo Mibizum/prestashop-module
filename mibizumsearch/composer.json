@@ -1,0 +1,14 @@
+{
+	"name": "mibizum/search-for-prestashop",
+	"description": "Privacy first search for PrestaShop: background indexing, an instant search widget, and a native search override with automatic fallback.",
+	"type": "prestashop-module",
+	"license": "MIT",
+	"require": {
+		"php": ">=5.6"
+	},
+	"autoload": {
+		"psr-4": {
+			"Mibizum\\PrestaShop\\": "src/"
+		}
+	}
+}

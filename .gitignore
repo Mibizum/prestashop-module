@@ -1,0 +1,7 @@
+# Built distribution artifacts.
+/dist/
+
+# PrestaShop generates these at runtime when the module is loaded (the dev stack
+# symlinks the module, so they can leak in). Never commit them.
+mibizumsearch/config.xml
+mibizumsearch/config_*.xml

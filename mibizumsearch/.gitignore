@@ -1,0 +1,5 @@
+# PrestaShop generates these at runtime (module manifest cache, one per
+# language). They are not source and are recreated on install, so never commit
+# them and never ship them in the distribution zip.
+/config.xml
+/config_*.xml

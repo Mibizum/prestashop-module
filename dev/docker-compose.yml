@@ -1,0 +1,67 @@
+# Dedicated local test stack for Mibizum Search for PrestaShop.
+#
+# Brings up a throwaway PrestaShop + MariaDB and mounts this module live, so code
+# edits are reflected immediately. PrestaShop auto installs on first boot.
+#
+#   cd packages/adapter-prestashop/dev
+#   docker compose up -d
+#   # Storefront:   http://localhost:8089
+#   # Back office:  http://localhost:8089/admin-dev   (admin@example.com / admin1234)
+#   docker compose logs -f prestashop      # watch the auto install
+#
+# Then install the module: Back office, Modules, search "Mibizum Search", Install,
+# then Configure to open the settings screen.
+#
+# Switch PrestaShop version (we target 1.6, 1.7 and 8.x):
+#   PS_VERSION=8.1     docker compose up -d        # default
+#   PS_VERSION=1.7.8.8 docker compose up -d
+#   PS_VERSION=1.6.1.24 docker compose up -d        # PHP 5.6 floor
+#
+# Tear down (including data):  docker compose down -v
+
+services:
+  db:
+    image: mariadb:10.6
+    environment:
+      MYSQL_DATABASE: prestashop
+      MYSQL_ROOT_PASSWORD: rootpw
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  prestashop:
+    image: prestashop/prestashop:${PS_VERSION:-8.1}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8089:80"
+    environment:
+      DB_SERVER: db
+      DB_NAME: prestashop
+      DB_USER: root
+      DB_PASSWD: rootpw
+      DB_PREFIX: ps_
+      PS_INSTALL_AUTO: 1
+      PS_ERASE_DB: 0
+      PS_DEV_MODE: 1
+      PS_DOMAIN: localhost:8089
+      PS_FOLDER_ADMIN: admin-dev
+      PS_FOLDER_INSTALL: install
+      PS_LANGUAGE: en
+      PS_COUNTRY: es
+      PS_ENABLE_SSL: 0
+      ADMIN_MAIL: admin@example.com
+      ADMIN_PASSWD: admin1234
+    volumes:
+      - ps_data:/var/www/html
+      # Mount the module live so edits are reflected immediately.
+      - ../mibizumsearch:/var/www/html/modules/mibizumsearch
+
+volumes:
+  db_data:
+  ps_data:
