@@ -21,10 +21,11 @@
  *
  * Compatible with PrestaShop 1.6, 1.7 and 8.x.
  *
- * Current state: configuration and gating. The module stores its settings and
- * renders the back office configuration form, but registers no hooks yet, so it
- * still changes no storefront behavior. Indexing, the search override, the
- * widget, badges and the wizard are added in later phases.
+ * Indexes the catalog to Mibizum, overrides the storefront search (with an
+ * automatic fallback to native search), injects the instant-search widget and
+ * renders badges. Includes a back office configuration form and an install
+ * wizard. Safe by design: if disabled or unconfigured, the storefront falls
+ * back to native search.
  *
  * @author    Mibizum
  * @copyright 2026 Mibizum
