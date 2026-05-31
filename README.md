@@ -10,6 +10,9 @@ automatic fallback to native search), and adds an instant search widget.
 > search falls back to native PrestaShop search on its own. Nothing is published
 > until the connection is enabled and the keys are present.
 
+**One module for every version: PrestaShop 1.6, 1.7 and 8.x, on PHP 5.6 through
+8.x.** See [Compatibility](#compatibility).
+
 This package holds the PrestaShop module. The shippable module is the inner
 [`mibizumsearch/`](mibizumsearch/) folder (PrestaShop requires the zip root
 folder name to equal the main class name lowercased). Distribution: PrestaShop
@@ -57,10 +60,22 @@ More in the [wiki](https://github.com/Mibizum/prestashop-module/wiki).
 | Indexer | write | Server side, stored encrypted, never sent to the browser |
 | Search  | read  | Used by the server side override and embedded in the public widget snippet |
 
-## Requirements
+## Compatibility
 
-- PrestaShop 1.6, 1.7 or 8.x
-- PHP 5.6 or newer (runs through PHP 8.x)
+One module covers the whole range. The code is written to be PHP 5.6 safe, so the
+same module runs unchanged on the oldest supported PHP and on the latest PHP 8.x.
+No client is left out.
+
+| | Supported |
+|---|---|
+| **PrestaShop** | 1.6.x, 1.7.x and 8.x |
+| **PHP** | 5.6, 7.0 to 7.4, and 8.0 through 8.x |
+
+Verified live on PrestaShop 1.6.1.24 (PHP 5.6) and PrestaShop 8.1.7 (PHP 8.1).
+
+You also need a webcron (the official **Cron tasks** module or a system cron) to
+drain the index queue, and a Mibizum account with a data source and the two API
+keys.
 
 ## Install
 
