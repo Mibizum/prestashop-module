@@ -10,8 +10,8 @@ With multistore active, each field respects the shop context selected at the top
 |-------|-------|
 | Enable Mibizum | `No` until the keys are set, then `Yes`. |
 | API URL | `https://app.mibizum.io` |
-| Indexer key | Write key. Stored encrypted, never sent to the browser. |
-| Search key | Read key. Used by the override and the public widget. Stored encrypted. |
+| Private API key | Write key. Stored encrypted, never sent to the browser. |
+| Public API key | Read key. Used by the override and the public widget. Stored encrypted. |
 | Data source slug | The catalog slug (e.g. `products`), per language. Empty uses the account first data source. |
 
 Key fields show empty; leave them blank to keep the current key.

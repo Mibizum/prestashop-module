@@ -11,12 +11,12 @@ never an error. By design, the module never breaks the shop.
 No. It runs in the background, drained by the webcron.
 
 **Why two API keys?**
-The indexer key (write) lives only on the server, encrypted. The search key (read)
+The private key (write) lives only on the server, encrypted. The public key (read)
 is the only one that reaches the browser, in the widget snippet. The customer
 facing key can never modify anything.
 
 **Where are the keys stored?**
-Encrypted in the database (AES-256). The indexer key is never sent to the browser
+Encrypted in the database (AES-256). The private key is never sent to the browser
 or written to logs.
 
 **A product is missing from search. Why?**

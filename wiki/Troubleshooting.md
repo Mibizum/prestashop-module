@@ -12,7 +12,7 @@ cron. As a one off, click **Drain queue now** in the Indexing panel.
 |---------|-------|
 | Nothing new in search | Is it enabled with keys set? Is the cron running? Drain the queue. |
 | A product is missing | Is it active, visible in search, associated to the shop, and priced? Reindex. |
-| Search looks like the old one | The fallback kicked in: the engine did not respond, the search key is missing, or there were no results. |
+| Search looks like the old one | The fallback kicked in: the engine did not respond, the public key is missing, or there were no results. |
 | Widget not showing | Did you enable the widget and paste the snippet (for the right language)? |
 | Changed badges, not visible | Wait for the scheduled reindex, or Drain queue now. |
 

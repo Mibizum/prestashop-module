@@ -43,10 +43,10 @@ $_MODULE['<{mibizumsearch}prestashop>mibizumsearch_c2cc7082a89c1ad6631a2f66af5f0
 $_MODULE['<{mibizumsearch}prestashop>mibizumsearch_c2bc98e784d16be67c295dfd3e78f7ed'] = 'Activer Mibizum';
 $_MODULE['<{mibizumsearch}prestashop>mibizumsearch_1f37743cdcdef44b3d80e8c166c6c3ce'] = 'URL de l\'API';
 $_MODULE['<{mibizumsearch}prestashop>mibizumsearch_f8139750aebfd4d365d4d7c97b23ba67'] = 'Par défaut : https://app.mibizum.io';
-$_MODULE['<{mibizumsearch}prestashop>mibizumsearch_15f16fb0b22095aea0d88de89cedf20e'] = 'Clé d\'indexation';
-$_MODULE['<{mibizumsearch}prestashop>mibizumsearch_6a557b7734c69e5b5b2e8754bd2560a4'] = 'Portée d\'écriture. Stockée chiffrée, jamais envoyée au navigateur. Laisser vide pour conserver la clé actuelle.';
-$_MODULE['<{mibizumsearch}prestashop>mibizumsearch_e480b018a3b81eb00b88d5bc11b78663'] = 'Clé de recherche';
-$_MODULE['<{mibizumsearch}prestashop>mibizumsearch_3f85db3ad89d33f59d2de88015cf9fd1'] = 'Portée de lecture. Utilisée par le remplacement de recherche et le snippet du widget. Laisser vide pour conserver la clé actuelle.';
+$_MODULE['<{mibizumsearch}prestashop>mibizumsearch_c5ba55c956aa3ec41ab255f9113d485d'] = 'Clé d\'API privée';
+$_MODULE['<{mibizumsearch}prestashop>mibizumsearch_0e333f27bd8f80807119a9bcda60769b'] = 'Portée d\'écriture (indexation). Stockée chiffrée, jamais envoyée au navigateur. Si elle est exposée, régénérez-la dans le panneau Mibizum. Laisser vide pour conserver la clé actuelle.';
+$_MODULE['<{mibizumsearch}prestashop>mibizumsearch_48845b9cfab51f65ee69c321fc7c91ba'] = 'Clé d\'API publique';
+$_MODULE['<{mibizumsearch}prestashop>mibizumsearch_aa996379973b33d49780779ebdb06112'] = 'Portée de lecture (recherche). Utilisée par le remplacement de recherche et le snippet du widget, donc son exposition est sans risque. Laisser vide pour conserver la clé actuelle.';
 $_MODULE['<{mibizumsearch}prestashop>mibizumsearch_d2846ea2c2dec8af94f12e782f246e06'] = 'Une source de données Mibizum par boutique et langue.';
 $_MODULE['<{mibizumsearch}prestashop>mibizumsearch_282ad69698de624d1f3e36e7b525bb0f'] = 'Widget de la boutique';
 $_MODULE['<{mibizumsearch}prestashop>mibizumsearch_63fee85331c422e55bb4c1800ff10fd4'] = 'Afficher le widget de recherche instantanée';

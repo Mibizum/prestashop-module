@@ -12,7 +12,7 @@ badges.
 
 ## How to configure it
 
-- The **connection** (Enable, API URL, indexer key, search key) is **per shop**.
+- The **connection** (Enable, API URL, private key, public key) is **per shop**.
   Switch the shop context at the top of the back office and fill it for each shop.
 - The **data source slug** and the **widget snippet** are **per shop and
   language**: the form shows one field per language. Give each language its own
@@ -29,7 +29,7 @@ language, mapped in that context (translated name, shop price, shop URL).
 ## Per scope search and widget
 
 The search override and the widget query the current shop and language catalog
-with its own search key. The Indexing panel shows a **Connected data sources**
+with its own public key. The Indexing panel shows a **Connected data sources**
 table.
 
 > If a shop has several languages and you only set one slug, the other languages

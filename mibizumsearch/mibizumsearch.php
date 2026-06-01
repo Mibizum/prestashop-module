@@ -13,9 +13,9 @@
  * present.
  *
  * Two API keys are used:
- *   - INDEXER key: write scope. Server side secret, stored encrypted, never
+ *   - PRIVATE key (write, indexing): server side secret, stored encrypted, never
  *     exposed to the browser.
- *   - SEARCH key: read scope. Used by the server side search override and
+ *   - PUBLIC key (read, search): used by the server side search override and
  *     embedded by the merchant in the widget snippet. The only key that reaches
  *     the browser.
  *
@@ -119,7 +119,7 @@ class Mibizumsearch extends Module
      * productSearchProvider hook serves search instead, and the core Search::find
      * signature differs, so the override is skipped there to avoid shadowing it.
      * The override itself is also inert unless the connection is enabled with a
-     * search key, so search keeps falling back to native PrestaShop search.
+     * public key, so search keeps falling back to native PrestaShop search.
      *
      * @return bool
      */
@@ -311,7 +311,7 @@ class Mibizumsearch extends Module
      *
      * Gated: nothing is injected when the widget is off or no snippet is set.
      * Per shop and language, so each scope can carry its own snippet. The snippet
-     * holds only the SEARCH key (read scope), the only key meant for the browser.
+     * holds only the PUBLIC key (read scope), the only key meant for the browser.
      *
      * @param array $params
      * @return string
@@ -703,15 +703,15 @@ class Mibizumsearch extends Module
                 ),
                 array(
                     'type' => 'password',
-                    'label' => $this->l('Indexer key'),
+                    'label' => $this->l('Private API key'),
                     'name' => Settings::API_KEY,
-                    'desc' => $this->l('Write scope. Stored encrypted, never sent to the browser. Leave blank to keep the current key.'),
+                    'desc' => $this->l('Write scope (indexing). Stored encrypted, never sent to the browser. If it is ever exposed, regenerate it in the Mibizum panel. Leave blank to keep the current key.'),
                 ),
                 array(
                     'type' => 'password',
-                    'label' => $this->l('Search key'),
+                    'label' => $this->l('Public API key'),
                     'name' => Settings::SEARCH_API_KEY,
-                    'desc' => $this->l('Read scope. Used by the search override and the widget snippet. Leave blank to keep the current key.'),
+                    'desc' => $this->l('Read scope (search). Used by the search override and the widget snippet, so it is safe to expose. Leave blank to keep the current key.'),
                 ),
                 array(
                     'type' => 'text',
