@@ -63,7 +63,7 @@ class Mibizumsearch extends Module
     {
         $this->name = 'mibizumsearch';
         $this->tab = 'search_filter';
-        $this->version = '1.0.1';
+        $this->version = '1.0.2';
         $this->author = 'Mibizum';
         $this->need_instance = 0;
         $this->bootstrap = true;
@@ -100,6 +100,7 @@ class Mibizumsearch extends Module
             || !$this->registerHook('actionUpdateQuantity')
             || !$this->registerHook('productSearchProvider')
             || !$this->registerHook('displayHeader')
+            || !$this->registerHook('actionWatermark')
         ) {
             return false;
         }
@@ -251,6 +252,22 @@ class Mibizumsearch extends Module
     public function hookActionProductDelete($params)
     {
         $this->enqueueFromHook($params, Queue::OP_DELETE, 'product_delete');
+    }
+
+    /**
+     * Thumbnails were (re)generated for a product image -- Design > Image Settings
+     * "Regenerate thumbnails", or AdminImages. The module indexes the 'home_default'
+     * derivative as image_url; regeneration rewrites that file, so the indexed link
+     * goes stale until a reindex. Enqueue an upsert for the affected product.
+     * PrestaShop fires this once per image with id_product in $params, and the queue
+     * coalesces per product (ON DUPLICATE KEY), so a full regeneration never storms.
+     *
+     * @param array $params id_image, id_product
+     * @return void
+     */
+    public function hookActionWatermark($params)
+    {
+        $this->enqueueFromHook($params, Queue::OP_UPSERT, 'image_regen');
     }
 
     /**
